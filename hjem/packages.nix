@@ -67,7 +67,13 @@ in
     gparted
     ntfs3g
     wireguard-tools
+
     thunar
+    thunar-volman
+    thunar-archive-plugin
+    thunar-vcs-plugin
+    thunar-shares-plugin
+
     (pkgs.writeShellScriptBin "x-terminal-emulator" ''
       exec ${pkgs.ghostty}/bin/ghostty "$@"
     '')
