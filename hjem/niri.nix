@@ -239,6 +239,7 @@ in
       QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
       SDL_VIDEODRIVER = "wayland";
       ELECTRON_OZONE_PLATFORM_HINT = "auto";
+      XDG_CURRENT_DESKTOP = "niri";
       NVD_BACKEND = "direct";
       DISPLAY = ":0";
       GTK_A11Y = "none";
@@ -272,16 +273,16 @@ in
     UseIn=niri;
 
     [preferred]
-    default=kde;gtk;
+    default=gnome;kde;gtk;
 
     [org.freedesktop.impl.portal.ScreenCast]
-    use=kde;
+    use=gnome;
 
     [org.freedesktop.impl.portal.Screenshot]
     use=kde;
 
     [org.freedesktop.impl.portal.RemoteDesktop]
-    use=kde;
+    use=gnome;
 
     [org.freedesktop.impl.portal.Inhibit]
     use=kde;

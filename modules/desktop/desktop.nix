@@ -18,6 +18,7 @@ in
     finix.nixosModules.brightnessctl
     finix.nixosModules.niri
     finix.nixosModules.gvfs
+    finix.nixosModules.tuigreet
     finix.nixosModules.upower
     finix.nixosModules.xwayland-satellite
     finix.nixosModules.zzz
@@ -31,6 +32,7 @@ in
 
     services.seatd.enable = true;
 
+    programs.tuigreet.enable = true;
     programs.niri = {
       enable = true;
     };
@@ -89,6 +91,7 @@ in
     xdg.portal = {
       enable = true;
       portals = [
+        pkgs.xdg-desktop-portal-gnome
         pkgs.kdePackages.xdg-desktop-portal-kde
         pkgs.xdg-desktop-portal-gtk
       ];
