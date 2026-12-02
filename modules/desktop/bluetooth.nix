@@ -1,28 +1,31 @@
 {
-  pkgs,
-  lib,
-  config,
-  finix,
-  ...
-}:
-with lib;
-let
-  cfg = config.modules.bluetooth;
-in
-{
-  imports = [ finix.nixosModules.bluetooth ];
+  flake.finixModules.bluetooth =
+    {
+      pkgs,
+      lib,
+      config,
+      finix,
+      ...
+    }:
+    with lib;
+    let
+      cfg = config.modules.bluetooth;
+    in
+    {
+      imports = [ finix.nixosModules.bluetooth ];
 
-  options.modules.bluetooth.enable = mkEnableOption "Bluetooth daemon";
+      options.modules.bluetooth.enable = mkEnableOption "Bluetooth daemon";
 
-  config = mkIf cfg.enable {
-    services.bluetooth = {
-      enable = true;
-      settings.Policy.AutoEnable = false;
+      config = mkIf cfg.enable {
+        services.bluetooth = {
+          enable = true;
+          settings.Policy.AutoEnable = false;
+        };
+
+        environment.systemPackages = with pkgs; [
+          bluez
+          blueman
+        ];
+      };
     };
-
-    environment.systemPackages = with pkgs; [
-      bluez
-      blueman
-    ];
-  };
 }

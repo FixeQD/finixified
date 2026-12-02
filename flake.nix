@@ -4,6 +4,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    flake-parts.url = "github:hercules-ci/flake-parts";
+
     finix.url = "github:finix-community/finix";
 
     finit-src = {
@@ -57,103 +59,164 @@
 
   outputs =
     inputs@{
+      flake-parts,
       nixpkgs,
       finix,
+      disko,
       community-modules,
       nixcord,
-      disko,
       sops-nix,
-      helium,
       ...
     }:
-    let
-      mkHost =
-        {
-          host,
-          system ? "x86_64-linux",
-          extraModules ? [ ],
-        }:
-        let
-          flakeDir = "/etc/finix";
+    flake-parts.lib.mkFlake { inherit inputs; } (
+      { self, ... }:
+      let
+        inherit (nixpkgs) lib;
 
-          pkgs = import nixpkgs {
-            inherit system;
-            config = {
-              allowUnfree = true;
+        flakeDir = "/etc/finix";
+
+        hostNames = lib.attrNames (
+          lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./hosts)
+        );
+
+        mkHost =
+          {
+            name,
+            system ? "x86_64-linux",
+            extraModules ? [ ],
+          }:
+          let
+            pkgs = import nixpkgs {
+              inherit system;
+              config.allowUnfree = true;
+              overlays = [ sops-nix.overlays.default ];
             };
-            overlays = [
-              sops-nix.overlays.default
-            ];
+          in
+          finix.lib.finixSystem {
+            inherit (pkgs) lib;
+            specialArgs = {
+              inherit
+                self
+                inputs
+                flakeDir
+                finix
+                disko
+                community-modules
+                nixcord
+                sops-nix
+                ;
+            };
+            modules = [
+              { nixpkgs.pkgs = lib.mkDefault pkgs; }
+              (
+                { config, ... }:
+                let
+                  user = config.modules.user.name;
+                in
+                {
+                  system.activation.scripts.ensure-flake-dir = {
+                    deps = [ "users" ];
+                    text = ''
+                      install -d -o ${user} -g ${config.users.users.${user}.group} -m 0775 ${flakeDir}
+                    '';
+                  };
+                }
+              )
+              self.finixModules."host-${name}"
+            ]
+            ++ extraModules;
           };
-          hostConfig = (import host) {
-            inherit
-              pkgs
-              nixpkgs
-              inputs
-              disko
-              community-modules
-              finix
-              nixcord
-              flakeDir
-              ;
+
+        mkInstallApp =
+          {
+            config,
+            resume ? false,
+          }:
+          let
+            installer = if resume then config.system.build.resumeInstaller else config.system.build.installer;
+          in
+          {
+            type = "app";
+            program = lib.getExe installer;
+            meta.description = installer.meta.description;
           };
-        in
-        finix.lib.finixSystem {
-          inherit (pkgs) lib;
-          specialArgs = (hostConfig.specialArgs or { }) // {
-            inherit sops-nix;
-          };
-          modules = [
-            { nixpkgs.pkgs = nixpkgs.lib.mkDefault pkgs; }
-            (
-              { config, ... }:
-              let
-                user = config.modules.user.name;
-              in
-              {
-                system.activation.scripts.ensure-flake-dir = {
-                  deps = [ "users" ];
-                  text = ''
-                    install -d -o ${user} -g ${config.users.users.${user}.group} -m 0775 ${flakeDir}
-                  '';
-                };
+
+        moduleOption =
+          prefix: description:
+          lib.mkOption {
+            type = lib.types.lazyAttrsOf lib.types.deferredModule;
+            default = { };
+            apply = lib.mapAttrs (
+              name: module: {
+                key = "${prefix}.${name}";
+                imports = [ module ];
               }
-            )
-          ]
-          ++ hostConfig.modules
-          ++ extraModules;
+            );
+            inherit description;
+          };
+      in
+      {
+        # every file below is a flake-parts module registering itself in flake.finixModules
+        imports = [
+          ./modules/minimal/base.nix
+          ./modules/minimal/cron.nix
+          ./modules/minimal/locale.nix
+          ./modules/minimal/network.nix
+          ./modules/minimal/performance.nix
+          ./modules/minimal/ssh.nix
+          ./modules/minimal/udev.nix
+          ./modules/minimal/user.nix
+          ./modules/minimal/zram.nix
+          ./modules/desktop/audio.nix
+          ./modules/desktop/bluetooth.nix
+          ./modules/desktop/dconf.nix
+          ./modules/desktop/desktop.nix
+          ./modules/desktop/fonts.nix
+          ./modules/desktop/nixcord.nix
+          ./modules/desktop/virt.nix
+          ./modules/firewall/default.nix
+          ./modules/firewall/cockpit.nix
+          ./modules/firewall/pihole.nix
+          ./modules/services/cloudflared.nix
+          ./modules/services/cockpit.nix
+          ./modules/services/dbus-session.nix
+          ./modules/services/fwupd.nix
+          ./modules/services/netbird
+          ./modules/services/ollama.nix
+          ./modules/services/pihole.nix
+          ./modules/services/secrets.nix
+          ./modules/services/vnc-server.nix
+          ./modules/installer.nix
+          ./modules/udev
+        ]
+        ++ map (name: ./hosts + "/${name}") hostNames;
+
+        options.flake = flake-parts.lib.mkSubmoduleOptions {
+          finixModules = moduleOption "finixModules" "finix modules and hosts, importable as `self.finixModules.<name>`";
+          hjemModules = moduleOption "hjemModules" "hjem modules, importable as `self.hjemModules.<name>`";
         };
 
-      hostConfigurations = {
-        wifi-chan = mkHost { host = ./hosts/wifi-chan/default.nix; };
-        gownobook = mkHost { host = ./hosts/gownobook/default.nix; };
-      };
+        config = {
+          systems = [ "x86_64-linux" ];
 
-      mkInstallApp =
-        {
-          config,
-          resume ? false,
-        }:
-        let
-          installer = if resume then config.system.build.resumeInstaller else config.system.build.installer;
-        in
-        {
-          type = "app";
-          program = nixpkgs.lib.getExe installer;
-          meta.description = installer.meta.description;
+          flake.hjemModules.default = ./hjem;
+
+          flake.nixosConfigurations = lib.genAttrs hostNames (name: mkHost { inherit name; });
+
+          perSystem =
+            { pkgs, ... }:
+            {
+              formatter = pkgs.nixfmt-tree;
+
+              apps = lib.concatMapAttrs (name: host: {
+                "install-${name}" = mkInstallApp { inherit (host) config; };
+                "resume-install-${name}" = mkInstallApp {
+                  inherit (host) config;
+                  resume = true;
+                };
+              }) self.nixosConfigurations;
+            };
         };
-    in
-    {
-      nixosConfigurations = hostConfigurations;
-
-      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
-
-      apps.x86_64-linux = nixpkgs.lib.concatMapAttrs (name: host: {
-        "install-${name}" = mkInstallApp { inherit (host) config; };
-        "resume-install-${name}" = mkInstallApp {
-          inherit (host) config;
-          resume = true;
-        };
-      }) hostConfigurations;
-    };
+      }
+    );
 }

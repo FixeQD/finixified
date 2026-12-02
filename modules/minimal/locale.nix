@@ -1,32 +1,35 @@
-{ lib, config, ... }:
-with lib;
-let
-  cfg = config.modules.locale;
-in
 {
-  options.modules.locale.enable = mkEnableOption "Polish locale and timezone";
+  flake.finixModules.locale =
+    { lib, config, ... }:
+    with lib;
+    let
+      cfg = config.modules.locale;
+    in
+    {
+      options.modules.locale.enable = mkEnableOption "Polish locale and timezone";
 
-  config = mkIf cfg.enable {
-    time.timeZone = "Europe/Warsaw";
+      config = mkIf cfg.enable {
+        time.timeZone = "Europe/Warsaw";
 
-    i18n = {
-      defaultLocale = "pl_PL.UTF-8";
-      extraLocaleSettings = {
-        LC_ADDRESS = "pl_PL.UTF-8";
-        LC_IDENTIFICATION = "pl_PL.UTF-8";
-        LC_MEASUREMENT = "pl_PL.UTF-8";
-        LC_MONETARY = "pl_PL.UTF-8";
-        LC_NAME = "pl_PL.UTF-8";
-        LC_NUMERIC = "pl_PL.UTF-8";
-        LC_PAPER = "pl_PL.UTF-8";
-        LC_TELEPHONE = "pl_PL.UTF-8";
-        LC_TIME = "pl_PL.UTF-8";
+        i18n = {
+          defaultLocale = "pl_PL.UTF-8";
+          extraLocaleSettings = {
+            LC_ADDRESS = "pl_PL.UTF-8";
+            LC_IDENTIFICATION = "pl_PL.UTF-8";
+            LC_MEASUREMENT = "pl_PL.UTF-8";
+            LC_MONETARY = "pl_PL.UTF-8";
+            LC_NAME = "pl_PL.UTF-8";
+            LC_NUMERIC = "pl_PL.UTF-8";
+            LC_PAPER = "pl_PL.UTF-8";
+            LC_TELEPHONE = "pl_PL.UTF-8";
+            LC_TIME = "pl_PL.UTF-8";
+          };
+        };
+
+        hardware.console = {
+          keyMap = "pl";
+          font = "Lat2-Terminus16";
+        };
       };
     };
-
-    hardware.console = {
-      keyMap = "pl";
-      font = "Lat2-Terminus16";
-    };
-  };
 }

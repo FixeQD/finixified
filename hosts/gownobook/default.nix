@@ -1,62 +1,50 @@
 {
-  pkgs,
-  disko,
-  community-modules,
-  finix,
-  nixcord,
-  inputs,
-  flakeDir,
-  ...
-}:
-let
-  userName = "fixeq";
-in
-{
-  specialArgs = {
-    inherit
-      disko
-      community-modules
-      finix
-      nixcord
-      inputs
-      ;
-  };
-
-  modules = [
+  flake.finixModules.host-gownobook =
+    {
+      pkgs,
+      inputs,
+      self,
+      flakeDir,
+      ...
+    }:
+    let
+      finixModules = self.finixModules;
+      userName = "fixeq";
+    in
     {
       imports = [
         ./boot.nix
         ./hardware.nix
         ./udev
 
-        ../../modules/minimal/base.nix
-        ../../modules/minimal/cron.nix
-        ../../modules/minimal/locale.nix
-        ../../modules/minimal/udev.nix
-        ../../modules/minimal/network.nix
-        ../../modules/minimal/performance.nix
-        ../../modules/minimal/ssh.nix
-        ../../modules/minimal/zram.nix
+        finixModules.base
+        finixModules.cron
+        finixModules.locale
+        finixModules.udev
+        finixModules.network
+        finixModules.performance
+        finixModules.ssh
+        finixModules.zram
 
-        ../../modules/desktop/audio.nix
-        ../../modules/desktop/bluetooth.nix
-        ../../modules/desktop/dconf.nix
-        ../../modules/desktop/desktop.nix
-        ../../modules/desktop/fonts.nix
-        ../../modules/desktop/nixcord.nix
-        ../../modules/desktop/virt.nix
+        finixModules.audio
+        finixModules.bluetooth
+        finixModules.dconf
+        finixModules.desktop
+        finixModules.fonts
+        finixModules.nixcord
+        finixModules.virt
 
-        ../../modules/firewall/default.nix
-        ../../modules/installer.nix
+        finixModules.firewall
+        finixModules.installer
 
-        ../../modules/services/cloudflared.nix
-        ../../modules/services/dbus-session.nix
-        ../../modules/services/cockpit.nix
-        ../../modules/services/fwupd.nix
-        ../../modules/services/netbird
-        ../../modules/services/ollama.nix
-        ../../modules/services/secrets.nix
-        ../../modules/services/vnc-server.nix
+        finixModules.cloudflared
+        finixModules.dbus-session
+        finixModules.cockpit
+        finixModules.fwupd
+        finixModules.netbird
+        finixModules.ollama
+        finixModules.secrets
+        finixModules.vnc-server
 
         inputs.hjem.finixModules.default
       ];
@@ -132,7 +120,7 @@ in
           inputs.hjem-rum.hjemModules.default
           inputs.spicetify-nix.hjemModules.default
           inputs.exo.hjemModules.default
-          ../../hjem
+          self.hjemModules.default
         ];
         specialArgs = { inherit inputs flakeDir; };
 
@@ -144,6 +132,5 @@ in
       finit.runlevel = 3;
 
       services.dbus-session.enable = true;
-    }
-  ];
+    };
 }

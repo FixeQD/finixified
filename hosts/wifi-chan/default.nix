@@ -1,34 +1,28 @@
 {
-  disko,
-  community-modules,
-  finix,
-  ...
-}:
-{
-  specialArgs = {
-    inherit disko community-modules finix;
-  };
-
-  modules = [
+  flake.finixModules.host-wifi-chan =
+    { self, ... }:
+    let
+      finixModules = self.finixModules;
+    in
     {
       imports = [
         ./boot.nix
         ./hardware.nix
 
-        ../../modules/minimal/base.nix
-        ../../modules/minimal/cron.nix
-        ../../modules/minimal/locale.nix
-        ../../modules/minimal/udev.nix
-        ../../modules/minimal/network.nix
-        ../../modules/minimal/performance.nix
-        ../../modules/minimal/ssh.nix
-        ../../modules/minimal/zram.nix
+        finixModules.base
+        finixModules.cron
+        finixModules.locale
+        finixModules.udev
+        finixModules.network
+        finixModules.performance
+        finixModules.ssh
+        finixModules.zram
 
-        ../../modules/firewall/default.nix
-        ../../modules/installer.nix
+        finixModules.firewall
+        finixModules.installer
 
-        ../../modules/services/fwupd.nix
-        ../../modules/services/pihole.nix
+        finixModules.fwupd
+        finixModules.pihole
       ];
 
       networking.hostName = "wifi-chan";
@@ -65,6 +59,5 @@
       };
 
       finit.runlevel = 3;
-    }
-  ];
+    };
 }

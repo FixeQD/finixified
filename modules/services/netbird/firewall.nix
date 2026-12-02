@@ -1,7 +1,12 @@
-{ config, lib, ... }:
+{
+  self,
+  config,
+  lib,
+  ...
+}:
 with lib;
 {
-  imports = [ ../../firewall/default.nix ];
+  imports = [ self.finixModules.firewall ];
 
   config = mkIf (config.modules.netbird.enable && config.modules.netbird.openFirewall) {
     modules.firewall.rules.netbird = {
