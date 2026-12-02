@@ -13,7 +13,7 @@ set -l ssh_keys (
     string match -rv '\.pub$'
 )
 
-set -gx SSH_ASKPASS @lib.getExe (pkgs.callPackage (inputs.self.outPath + "/modules/helpers/askpass.nix") { })@
+set -gx SSH_ASKPASS @lib.getExe (pkgs.callPackage (inputs.self.outPath + "/modules/_helpers/askpass.nix") { })@
 set -gx SSH_ASKPASS_REQUIRE force
 
 if test (count $ssh_keys) -gt 0

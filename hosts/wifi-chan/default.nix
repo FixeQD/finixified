@@ -6,8 +6,8 @@
     in
     {
       imports = [
-        ./boot.nix
-        ./hardware.nix
+        ./_boot.nix
+        ./_hardware.nix
 
         finixModules.base
         finixModules.cron

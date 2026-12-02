@@ -13,9 +13,9 @@
     in
     {
       imports = [
-        ./boot.nix
-        ./hardware.nix
-        ./udev
+        ./_boot.nix
+        ./_hardware.nix
+        ./_udev
 
         finixModules.base
         finixModules.cron

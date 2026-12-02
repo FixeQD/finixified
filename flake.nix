@@ -6,6 +6,8 @@
 
     flake-parts.url = "github:hercules-ci/flake-parts";
 
+    import-tree.url = "github:denful/import-tree";
+
     finix.url = "github:finix-community/finix";
 
     finit-src = {
@@ -156,40 +158,13 @@
           };
       in
       {
-        # every file below is a flake-parts module registering itself in flake.finixModules
+        # every non-underscore .nix file in modules/ and hosts/ is a flake-parts module
         imports = [
-          ./modules/minimal/base.nix
-          ./modules/minimal/cron.nix
-          ./modules/minimal/locale.nix
-          ./modules/minimal/network.nix
-          ./modules/minimal/performance.nix
-          ./modules/minimal/ssh.nix
-          ./modules/minimal/udev.nix
-          ./modules/minimal/user.nix
-          ./modules/minimal/zram.nix
-          ./modules/desktop/audio.nix
-          ./modules/desktop/bluetooth.nix
-          ./modules/desktop/dconf.nix
-          ./modules/desktop/desktop.nix
-          ./modules/desktop/fonts.nix
-          ./modules/desktop/nixcord.nix
-          ./modules/desktop/virt.nix
-          ./modules/firewall/default.nix
-          ./modules/firewall/cockpit.nix
-          ./modules/firewall/pihole.nix
-          ./modules/services/cloudflared.nix
-          ./modules/services/cockpit.nix
-          ./modules/services/dbus-session.nix
-          ./modules/services/fwupd.nix
-          ./modules/services/netbird
-          ./modules/services/ollama.nix
-          ./modules/services/pihole.nix
-          ./modules/services/secrets.nix
-          ./modules/services/vnc-server.nix
-          ./modules/installer.nix
-          ./modules/udev
-        ]
-        ++ map (name: ./hosts + "/${name}") hostNames;
+          (inputs.import-tree [
+            ./modules
+            ./hosts
+          ])
+        ];
 
         options.flake = flake-parts.lib.mkSubmoduleOptions {
           finixModules = moduleOption "finixModules" "finix modules and hosts, importable as `self.finixModules.<name>`";

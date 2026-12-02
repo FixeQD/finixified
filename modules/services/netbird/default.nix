@@ -7,9 +7,9 @@
     {
       imports = [
         finix.nixosModules.chronyd
-        ./options.nix
-        ./service.nix
-        ./firewall.nix
+        ./_options.nix
+        ./_service.nix
+        ./_firewall.nix
       ];
     };
 }

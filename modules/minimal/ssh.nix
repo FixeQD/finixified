@@ -39,7 +39,7 @@
 
       config = mkIf config.modules.user.enable {
         environment.variables = {
-          SSH_ASKPASS = lib.getExe (pkgs.callPackage ../helpers/askpass.nix { });
+          SSH_ASKPASS = lib.getExe (pkgs.callPackage ../_helpers/askpass.nix { });
         };
 
         environment.systemPackages = [
