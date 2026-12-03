@@ -28,7 +28,7 @@
     };
 
     sops-nix = {
-      url = "github:FixeQD/sops-nix/feat/non-systemd-activation";
+      url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

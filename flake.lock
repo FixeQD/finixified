@@ -494,16 +494,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1795125808,
-        "narHash": "sha256-p4KTclqqjMX5dLrPStQ57sf179xJk/G4aE8j16qjd7s=",
-        "owner": "FixeQD",
+        "lastModified": 1796303628,
+        "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
+        "owner": "Mic92",
         "repo": "sops-nix",
-        "rev": "2005815e624633ad1941bdd95f9b4aa45b111c42",
+        "rev": "d797e27c9d03344ffafabb8552549441517b04df",
         "type": "github"
       },
       "original": {
-        "owner": "FixeQD",
-        "ref": "feat/non-systemd-activation",
+        "owner": "Mic92",
         "repo": "sops-nix",
         "type": "github"
       }
