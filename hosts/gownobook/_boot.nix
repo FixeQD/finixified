@@ -50,9 +50,17 @@ in
 
     supportedFilesystems.btrfs.enable = true;
     compressor = "cat";
+
+    # Override SSDT14 (INTEL/TcssSsdt): BIOS ships 4 Thunderbolt root ports (no TBT in this laptop) whose _PS0 does Sleep(PLAT) ~2s each, blocking acpi_init for ~8s at boot.
+    # Patched to Sleep(1)
+    prepend = [ "${./acpi-override.cpio}" ];
   };
 
   boot.kernelModules = [ "kvm-intel" ];
+
+  # Don't block runlevel 2 on `udevadm settle`: coldplug finishes in the background so services start ~3s earlier
+  # Triggers (@3/@4) still run
+  finit.run."udevadm@5".command = lib.mkForce "${pkgs.coreutils}/bin/true";
 
   boot.kernelParams =
     (lib.optionals (rootFsType == "btrfs") [
