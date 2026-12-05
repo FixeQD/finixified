@@ -51,6 +51,8 @@
 
       networking.hostName = "gownobook";
 
+      hardware.powerLimits.enable = true;
+
       modules = {
         audio.enable = true;
         base.enable = true;
