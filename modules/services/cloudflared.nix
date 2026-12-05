@@ -52,6 +52,7 @@
           command = "${cloudflaredStart}";
           respawn = true;
           log = true;
+          cgroup.background = { };
         };
       };
     };

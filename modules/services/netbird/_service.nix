@@ -259,6 +259,7 @@ in
         reload-triggers = [ settingsFile ];
         respawn = true;
         log = true;
+        cgroup.background = { };
       };
 
       tasks.netbird-login = {

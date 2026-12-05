@@ -81,7 +81,7 @@
           user = "ollama:ollama";
           respawn = true;
           log = true;
-          cgroup.user = { };
+          cgroup.background = { };
         };
       };
     };

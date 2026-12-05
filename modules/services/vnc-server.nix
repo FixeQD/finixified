@@ -655,6 +655,7 @@
             command = "${wayvncStart}";
             respawn = true;
             log = true;
+            cgroup.background = { };
           };
 
           modules.firewall.rules = mkIf cfg.openFirewall {

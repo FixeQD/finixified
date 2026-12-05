@@ -17,6 +17,7 @@
 
       config = mkIf cfg.enable {
         services.fwupd.enable = true;
+        finit.services.fwupd.cgroup.background = { };
       };
     };
 }

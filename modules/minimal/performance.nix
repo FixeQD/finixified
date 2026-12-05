@@ -40,6 +40,7 @@
         ];
 
         finit.cgroups.system."cpu.weight" = 100;
+        finit.cgroups.background."cpu.weight" = 10;
 
         finit.services.sessiond.cgroup.system."cpu.weight" = 2000;
         finit.services.nix-daemon.cgroup.system = {

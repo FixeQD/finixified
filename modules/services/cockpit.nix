@@ -158,6 +158,7 @@
           # ws only reads cockpit.conf on start
           reload-signal = "none";
           reload-triggers = [ "${configFile}" ];
+          cgroup.background = { };
         };
       };
     };
