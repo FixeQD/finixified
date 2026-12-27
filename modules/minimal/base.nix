@@ -8,6 +8,7 @@
       community-modules,
       finix,
       inputs,
+      flakeDir,
       ...
     }:
     with lib;
@@ -21,12 +22,18 @@
         finix.nixosModules.getty
         finix.nixosModules.fish
         finix.nixosModules.nix-daemon
+        finix.nixosModules.nh
         finix.nixosModules.sysklogd
       ];
 
       options.modules.base.enable = mkEnableOption "core packages and Nix settings";
 
       config = mkIf cfg.enable {
+        programs.nh = {
+          enable = true;
+          settings.NH_FLAKE = flakeDir;
+        };
+
         hardware.firmware = [ pkgs.linux-firmware ];
 
         environment = {
@@ -60,7 +67,6 @@
             nixd
             nixos-rebuild-ng
             nil
-            nh
 
             glib
             pkg-config

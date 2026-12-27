@@ -18,7 +18,6 @@ in
   environment.sessionVariables = {
     EDITOR = "nvim";
     VISUAL = "winc --wait";
-    NH_FLAKE = flakeDir;
     NIX_FLAKE = flakeDir;
   };
 
