@@ -9,6 +9,26 @@
       ...
     }:
     with lib;
+    let
+      sshHosts = {
+        "*" = {
+          AddKeysToAgent = "yes";
+          ServerAliveInterval = 60;
+          ServerAliveCountMax = 3;
+        };
+      };
+      renderSshConfig =
+        hosts:
+        "Include /etc/ssh/ssh_config.d/*.conf\n\n"
+        + concatStringsSep "\n\n" (
+          mapAttrsToList (
+            host: opts:
+            "Host ${host}\n"
+            + concatMapStringsSep "\n" (o: "  ${o}") (mapAttrsToList (k: v: "${k} ${toString v}") opts)
+          ) hosts
+        )
+        + "\n";
+    in
     {
       imports = [
         self.finixModules.user
@@ -47,14 +67,7 @@
           pkgs.openssh
         ];
 
-        environment.etc."ssh/ssh_config".text = ''
-          Include /etc/ssh/ssh_config.d/*.conf
-
-          Host *
-            AddKeysToAgent yes
-            ServerAliveInterval 60
-            ServerAliveCountMax 3
-        '';
+        environment.etc."ssh/ssh_config".text = renderSshConfig sshHosts;
 
         services.openssh = mkIf config.modules.ssh.openssh.enable {
           enable = true;

@@ -128,9 +128,9 @@ in
     ];
   };
 
-  environment.etc."cron.d/btrfs-scrub".text = ''
-    @monthly root ${pkgs.btrfs-progs}/bin/btrfs scrub start -B ${lib.escapeShellArg config.disko.devices.disk.main.content.partitions.root.device}
-  '';
+  services.cron.systab = [
+    "@monthly root ${pkgs.btrfs-progs}/bin/btrfs scrub start -B ${lib.escapeShellArg config.disko.devices.disk.main.content.partitions.root.device}"
+  ];
 
   hardware.cpu.intel.updateMicrocode = true;
 

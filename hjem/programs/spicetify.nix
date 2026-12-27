@@ -79,11 +79,12 @@ in
   # `spicetify ...` CLI runs need a valid spotify_path
   files.".config/spicetify/config-xpui.ini" = {
     type = "copy";
-    source = pkgs.writeText "spicetify-config-xpui" ''
-      [Setting]
-      spotify_path           = ${spotifyPath}
-      always_enable_devtools = 1
-    '';
+    source = (pkgs.formats.ini { }).generate "spicetify-config-xpui" {
+      Setting = {
+        spotify_path = spotifyPath;
+        always_enable_devtools = 1;
+      };
+    };
   };
 
   programs.spicetify = {

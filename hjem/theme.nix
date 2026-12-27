@@ -22,18 +22,19 @@
     };
   };
 
-  xdg.config.files."kdeglobals".text = ''
-    [General]
-    ColorScheme=BreezeDark
-    Name=Breeze Dark
-    widgetStyle=Breeze
-
-    [KDE]
-    LookAndFeelPackage=org.kde.breezedark.desktop
-
-    [Icons]
-    Theme=breeze-dark
-  '';
+  xdg.config.files."kdeglobals".source = (pkgs.formats.ini { }).generate "kdeglobals" {
+    General = {
+      ColorScheme = "BreezeDark";
+      Name = "Breeze Dark";
+      widgetStyle = "Breeze";
+    };
+    KDE = {
+      LookAndFeelPackage = "org.kde.breezedark.desktop";
+    };
+    Icons = {
+      Theme = "breeze-dark";
+    };
+  };
 
   environment.sessionVariables = {
     GTK_CURSOR_THEME = "Bibata-Modern-Classic";
