@@ -50,8 +50,7 @@
     "application/x-xz" = "org.kde.ark.desktop";
   };
 
-  # Must be niri-portals.conf, the niri package ships its own share/xdg-desktop-portal/niri-portals.conf which wins over a generic portals.conf.
-  # Per-interface sections are ignored by xdg-desktop-portal, use [preferred] keys.
+  # niri-portals.conf: package file shadows portals.conf; sections are ignored, use [preferred].
   xdg.config.files."xdg-desktop-portal/niri-portals.conf".text = ''
     [kde]
     UseIn=niri;
@@ -65,6 +64,7 @@
     [preferred]
     default=gnome;kde;gtk;
     org.freedesktop.impl.portal.FileChooser=luciole;gtk;
+    org.freedesktop.impl.portal.Secret=oo7-portal;
 
     [org.freedesktop.impl.portal.ScreenCast]
     use=gnome;
@@ -108,8 +108,6 @@
     [org.freedesktop.impl.portal.OpenURI]
     use=gtk;
 
-    [org.freedesktop.impl.portal.Secret]
-    use=gnome-keyring;
   '';
 
   packages = [

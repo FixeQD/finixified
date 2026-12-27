@@ -36,6 +36,7 @@
 
         finixModules.firewall
         finixModules.installer
+        finixModules.oo7
 
         finixModules.cloudflared
         finixModules.dbus-session
@@ -50,6 +51,8 @@
       ];
 
       networking.hostName = "gownobook";
+
+      services.oo7.enable = true;
 
       hardware.powerLimits.enable = true;
 

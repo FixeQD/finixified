@@ -256,7 +256,6 @@ in
           "wd=$(basename $(ls $XDG_RUNTIME_DIR/wayland-* | head -1)); DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus WAYLAND_DISPLAY=$wd DISPLAY=:0 dbus-update-activation-environment WAYLAND_DISPLAY DISPLAY"
           "polkit-kde-authentication-agent-1"
           "pgrep -x kdeconnectd || kdeconnectd"
-          "pgrep -x kwalletd6 || kwalletd6"
           "xdg-user-dirs-update && xdg-bookmarks"
         ];
 
