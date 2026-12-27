@@ -22,15 +22,17 @@
       });
 
       # Fallback activation
-      oo7SecretsService = pkgs.writeTextFile {
-        name = "oo7-dbus-activation";
-        destination = "/share/dbus-1/services/org.freedesktop.secrets.service";
-        text = ''
-          [D-BUS Service]
-          Name=org.freedesktop.secrets
-          Exec=/run/wrappers/bin/oo7-daemon
-        '';
-      };
+      oo7SecretsService = pkgs.runCommand "oo7-dbus-activation" { } ''
+        mkdir -p $out/share/dbus-1/services
+        cp ${
+          (pkgs.formats.ini { }).generate "org.freedesktop.secrets.service" {
+            "D-BUS Service" = {
+              Name = "org.freedesktop.secrets";
+              Exec = "/run/wrappers/bin/oo7-daemon";
+            };
+          }
+        } $out/share/dbus-1/services/org.freedesktop.secrets.service
+      '';
 
       # finix greetd/shadow PAM texts + pam_oo7
       daemonStart = pkgs.writeShellScript "oo7-daemon-start" ''
