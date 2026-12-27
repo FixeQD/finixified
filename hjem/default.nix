@@ -1,6 +1,7 @@
 {
   imports = [
     ./exo.nix
+    ./ghidra.nix
     ./zword.nix
     ./packages.nix
     ./programs

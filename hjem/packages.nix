@@ -60,9 +60,6 @@ in
     strace
     jadx
     xxd
-    ghidra
-    ccache
-    gdb
     cargo-nextest
     gparted
     ntfs3g
