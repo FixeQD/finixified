@@ -6,6 +6,7 @@
 let
   inherit (pkgs) stdenv;
   helium-browser = inputs.helium.packages.${stdenv.hostPlatform.system}.default;
+  winc = pkgs.callPackage ../pkgs/Winc { };
 in
 {
   packages = with pkgs; [
@@ -27,6 +28,7 @@ in
     kdePackages.polkit-kde-agent-1
     kdePackages.kdeconnect-kde
     zed-editor
+    winc
     mitmproxy
     android-tools
     opencode
