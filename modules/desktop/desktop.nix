@@ -97,8 +97,8 @@
         xdg.portal = {
           enable = true;
           portals = [
-            pkgs.xdg-desktop-portal-gnome
-            pkgs.kdePackages.xdg-desktop-portal-kde
+            pkgs.xdg-desktop-portal-generic
+            pkgs.xdg-desktop-portal-wlr
             pkgs.xdg-desktop-portal-gtk
             inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
           ];

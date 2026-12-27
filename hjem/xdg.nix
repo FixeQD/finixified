@@ -51,63 +51,31 @@
   };
 
   # niri-portals.conf: package file shadows portals.conf; sections are ignored, use [preferred].
+  # TODO: change `gtk` to smth else
   xdg.config.files."xdg-desktop-portal/niri-portals.conf".text = ''
-    [kde]
-    UseIn=niri;
-
-    [gtk]
-    UseIn=niri;
-
-    [luciole]
-    UseIn=niri;
-
     [preferred]
-    default=gnome;kde;gtk;
-    org.freedesktop.impl.portal.FileChooser=luciole;gtk;
-    org.freedesktop.impl.portal.Secret=oo7-portal;
+    default=none
 
-    [org.freedesktop.impl.portal.ScreenCast]
-    use=gnome;
+    org.freedesktop.impl.portal.FileChooser=luciole
+    org.freedesktop.impl.portal.Secret=oo7-portal
 
-    [org.freedesktop.impl.portal.Screenshot]
-    use=kde;
+    org.freedesktop.impl.portal.ScreenCast=wlr
+    org.freedesktop.impl.portal.RemoteDesktop=generic
+    org.freedesktop.impl.portal.Screenshot=generic
+    org.freedesktop.impl.portal.Clipboard=generic
+    org.freedesktop.impl.portal.Settings=gtk
+    org.freedesktop.impl.portal.InputCapture=generic
 
-    [org.freedesktop.impl.portal.RemoteDesktop]
-    use=gnome;
+    org.freedesktop.impl.portal.Print=gtk
 
-    [org.freedesktop.impl.portal.Inhibit]
-    use=kde;
-
-    [org.freedesktop.impl.portal.Settings]
-    use=gtk;
-
-    [org.freedesktop.impl.portal.DynamicLauncher]
-    use=kde;
-
-    [org.freedesktop.impl.portal.Wallpaper]
-    use=kde;
-
-    [org.freedesktop.impl.portal.AppChooser]
-    use=gtk;
-
-    [org.freedesktop.impl.portal.Print]
-    use=gtk;
-
-    [org.freedesktop.impl.portal.Notification]
-    use=gtk;
-
-    [org.freedesktop.impl.portal.Account]
-    use=gtk;
-
-    [org.freedesktop.impl.portal.Background]
-    use=gtk;
-
-    [org.freedesktop.impl.portal.Email]
-    use=gtk;
-
-    [org.freedesktop.impl.portal.OpenURI]
-    use=gtk;
-
+    org.freedesktop.impl.portal.AppChooser=gtk
+    org.freedesktop.impl.portal.Account=gtk
+    org.freedesktop.impl.portal.Wallpaper=gtk
+    org.freedesktop.impl.portal.Email=gtk
+    org.freedesktop.impl.portal.Background=gtk
+    org.freedesktop.impl.portal.DynamicLauncher=gtk
+    org.freedesktop.impl.portal.Inhibit=gtk
+    org.freedesktop.impl.portal.Notification=gtk
   '';
 
   packages = [
