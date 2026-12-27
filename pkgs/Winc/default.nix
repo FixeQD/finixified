@@ -1,9 +1,11 @@
 {
   lib,
-  rustPlatform,
-  fetchFromGitHub,
+  stdenv,
+  fetchurl,
+  autoPatchelfHook,
   makeWrapper,
-  pkg-config,
+  zstd,
+  libgcc,
   fontconfig,
   libX11,
   libXcursor,
@@ -14,7 +16,10 @@
   wayland,
 }:
 let
+  version = "0.3.1030";
+
   runtimeLibs = [
+    libgcc
     fontconfig
     libX11
     libXcursor
@@ -25,48 +30,40 @@ let
     wayland
   ];
 in
-rustPlatform.buildRustPackage {
+stdenv.mkDerivation {
   pname = "winc";
-  version = "0.4.0";
+  inherit version;
 
-  src = fetchFromGitHub {
-    owner = "DEEIX-AI";
-    repo = "Winc";
-    rev = "v0.4.0";
-    hash = "sha256-yCkFiALm3iGvB7GG5dlf8RMY2lcgfH0nTsPxO094qr8=";
+  src = fetchurl {
+    url = "https://github.com/DEEIX-AI/Winc/releases/download/v${version}/winc-${version}-1-x86_64.pkg.tar.zst";
+    hash = "sha256-p2CrKjxIzEHvJvZXyKi9KkP076Jl81DiuBFlU/gcXgs=";
   };
 
-  cargoHash = "sha256-Eal0iMIriIaRwnosZFB9OmPf2dy3eSiCvDaMnOD8grU=";
-
-  cargoBuildFlags = [
-    "-p"
-    "winc"
-    "-p"
-    "winc-pty"
-  ];
-
   nativeBuildInputs = [
-    pkg-config
+    autoPatchelfHook
     makeWrapper
+    zstd
   ];
 
   buildInputs = runtimeLibs;
 
+  unpackPhase = ''
+    runHook preUnpack
+    zstd -d $src -o pkg.tar
+    tar -xf pkg.tar
+    runHook postUnpack
+  '';
+
+  installPhase = ''
+    runHook preInstall
+    install -d $out
+    cp -a usr/. $out/
+    runHook postInstall
+  '';
+
   postInstall = ''
     wrapProgram $out/bin/winc \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs}
-
-    install -Dm644 release/linux/winc.desktop \
-      $out/share/applications/winc.desktop
-    install -Dm644 release/linux/winc-url-handler.desktop \
-      $out/share/applications/winc-url-handler.desktop
-    install -Dm644 crates/winc-app/assets/icon.svg \
-      $out/share/icons/hicolor/scalable/apps/winc.svg
-    install -Dm644 release/linux/winc.xml \
-      $out/share/mime/packages/winc.xml
-    install -Dm644 crates/winc-app/assets/file-icons/project.svg \
-      $out/share/icons/hicolor/scalable/mimetypes/application-x-winc-project.svg
-    install -Dm644 LICENSE NOTICE -t $out/share/doc/winc
   '';
 
   meta = {
@@ -74,10 +71,7 @@ rustPlatform.buildRustPackage {
     homepage = "https://winc.si";
     license = lib.licenses.gpl3Plus;
     mainProgram = "winc";
-    platforms = [
-      "x86_64-linux"
-      "aarch64-linux"
-    ];
-    sourceProvenance = with lib.sourceTypes; [ fromSource ];
+    platforms = [ "x86_64-linux" ];
+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
   };
 }
