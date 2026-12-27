@@ -32,9 +32,9 @@
     "image/bmp" = "qview.desktop";
     "image/svg+xml" = "qview.desktop";
     "image/tiff" = "qview.desktop";
-    "text/plain" = "dev.zed.Zed.desktop";
-    "application/json" = "dev.zed.Zed.desktop";
-    "text/x-log" = "dev.zed.Zed.desktop";
+    "text/plain" = "winc-url-handler.desktop";
+    "application/json" = "winc-url-handler.desktop";
+    "text/x-log" = "winc-url-handler.desktop";
     "text/x-patch" = "org.kde.kompare.desktop";
     "text/x-diff" = "org.kde.kompare.desktop";
     "x-scheme-handler/steam" = "steam.desktop";

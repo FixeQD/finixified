@@ -7,6 +7,5 @@
     ./fish
     ./spicetify.nix
     ./starship.nix
-    ./zed.nix
   ];
 }

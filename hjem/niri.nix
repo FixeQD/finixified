@@ -9,7 +9,7 @@ let
     "ghostty"
   ];
   browser = [ "helium" ];
-  editor = [ "zeditor" ];
+  editor = [ "winc" ];
   fileManager = [ "thunar" ];
 
   terminalAppId = "com.mitchellh.ghostty";

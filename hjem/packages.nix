@@ -27,7 +27,6 @@ in
     libnotify
     kdePackages.polkit-kde-agent-1
     kdePackages.kdeconnect-kde
-    zed-editor
     winc
     mitmproxy
     android-tools
