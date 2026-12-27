@@ -73,13 +73,11 @@ in
     ]
     ++ [
       "slab_nomerge"
-      "init_on_alloc=1"
       "page_alloc.shuffle=1"
       "randomize_kstack_offset=on"
       "vsyscall=none"
       "debugfs=off"
       "intel_iommu=on"
-      "iommu.strict=1"
       "efi=disable_early_pci_dma"
     ]
     ++ [
@@ -89,5 +87,8 @@ in
       "tsc=reliable"
       "rcupdate.rcu_expedited=1"
       "rcupdate.rcu_normal_after_boot=1"
+    ]
+    ++ [
+      "i915.enable_psr=0"
     ];
 }
