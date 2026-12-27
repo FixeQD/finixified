@@ -305,6 +305,26 @@
         "type": "github"
       }
     },
+    "niri-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794010190,
+        "narHash": "sha256-s06aSsZOozz8a5sanViic4aViP9QaCj5sm+XDMkEUyE=",
+        "ref": "refs/heads/main",
+        "rev": "edacee82834f112fa46987780a7d43a77f9579df",
+        "revCount": 221,
+        "type": "git",
+        "url": "https://codeberg.org/BANanaD3V/niri-nix"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/BANanaD3V/niri-nix"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -467,6 +487,7 @@
         "hjem-rum": "hjem-rum",
         "import-tree": "import-tree",
         "luciole": "luciole",
+        "niri-nix": "niri-nix",
         "nix-index-database": "nix-index-database",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs_3",
