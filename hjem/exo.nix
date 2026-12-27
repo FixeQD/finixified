@@ -34,8 +34,8 @@ in
     };
 
     terminal = {
-      name = "ghostty";
-      package = pkgs.ghostty;
+      name = "alacritty";
+      package = pkgs.alacritty;
     };
 
     fileManager = {

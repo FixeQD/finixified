@@ -55,7 +55,7 @@
             fwupd
             fish
             starship
-            ghostty
+            alacritty
 
             nixd
             nixos-rebuild-ng

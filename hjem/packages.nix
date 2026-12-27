@@ -78,7 +78,7 @@ in
     thunar-shares-plugin
 
     (pkgs.writeShellScriptBin "x-terminal-emulator" ''
-      exec ${pkgs.ghostty}/bin/ghostty "$@"
+      exec ${pkgs.alacritty}/bin/alacritty "$@"
     '')
     (pkgs.writeShellScriptBin "www-browser" ''
       exec ${helium-browser}/bin/helium "$@"

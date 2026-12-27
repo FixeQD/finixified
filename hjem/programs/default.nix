@@ -2,7 +2,7 @@
   imports = [
     ./fastfetch.nix
     ./gh.nix
-    ./ghostty.nix
+    ./alacritty.nix
     ./git.nix
     ./fish
     ./spicetify.nix

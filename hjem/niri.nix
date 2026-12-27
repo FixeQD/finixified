@@ -6,13 +6,13 @@
 }:
 let
   terminal = [
-    "ghostty"
+    "alacritty"
   ];
   browser = [ "helium" ];
   editor = [ "winc" ];
   fileManager = [ "thunar" ];
 
-  terminalAppId = "com.mitchellh.ghostty";
+  terminalAppId = "Alacritty";
   browserAppId = "Helium";
   discordAppId = "discord";
   obsidianAppId = "md.obsidian.Obsidian";
