@@ -12,12 +12,7 @@
     let
       cfg = config.modules.games;
 
-      renderKv =
-        sep: attrs:
-        concatStringsSep "\n" (
-          mapAttrsToList (k: v: if v == true then k else "${k}${sep}${toString v}") attrs
-        )
-        + "\n";
+      renderKv = (import ../_helpers/render.nix { inherit lib; }).renderKv;
 
       mangohudConf = renderKv " = " {
         cpu_stats = true;

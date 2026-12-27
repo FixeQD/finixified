@@ -17,17 +17,7 @@
           ServerAliveCountMax = 3;
         };
       };
-      renderSshConfig =
-        hosts:
-        "Include /etc/ssh/ssh_config.d/*.conf\n\n"
-        + concatStringsSep "\n\n" (
-          mapAttrsToList (
-            host: opts:
-            "Host ${host}\n"
-            + concatMapStringsSep "\n" (o: "  ${o}") (mapAttrsToList (k: v: "${k} ${toString v}") opts)
-          ) hosts
-        )
-        + "\n";
+      renderSshConfig = (import ../_helpers/render.nix { inherit lib; }).renderSshConfig;
     in
     {
       imports = [

@@ -4,12 +4,7 @@
   ...
 }:
 let
-  render =
-    attrs:
-    lib.concatStringsSep "\n" (
-      lib.mapAttrsToList (k: v: if v == true then k else "${k} ${toString v}") attrs
-    )
-    + "\n";
+  render = (import ../modules/_helpers/render.nix { inherit lib; }).renderKv " ";
 in
 {
   packages = [
