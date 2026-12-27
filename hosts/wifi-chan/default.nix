@@ -1,28 +1,25 @@
 {
   flake.finixModules.host-wifi-chan =
     { self, ... }:
-    let
-      finixModules = self.finixModules;
-    in
     {
       imports = [
         ./_boot.nix
         ./_hardware.nix
 
-        finixModules.base
-        finixModules.cron
-        finixModules.locale
-        finixModules.udev
-        finixModules.network
-        finixModules.performance
-        finixModules.ssh
-        finixModules.zram
+        self.modules.finix.base
+        self.modules.finix.cron
+        self.modules.finix.locale
+        self.modules.finix.network
+        self.modules.finix.performance
+        self.modules.finix.ssh
+        self.modules.finix.udev
+        self.modules.finix.zram
 
-        finixModules.firewall
-        finixModules.installer
+        self.modules.finix.firewall
+        self.modules.finix.installer
 
-        finixModules.fwupd
-        finixModules.pihole
+        self.modules.finix.fwupd
+        self.modules.finix.pihole
       ];
 
       networking.hostName = "wifi-chan";

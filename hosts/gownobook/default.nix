@@ -8,7 +8,6 @@
       ...
     }:
     let
-      finixModules = self.finixModules;
       userName = "fixeq";
     in
     {
@@ -17,34 +16,33 @@
         ./_hardware.nix
         ./_udev
 
-        finixModules.base
-        finixModules.cron
-        finixModules.locale
-        finixModules.udev
-        finixModules.network
-        finixModules.performance
-        finixModules.ssh
-        finixModules.zram
+        self.modules.finix.base
+        self.modules.finix.cron
+        self.modules.finix.locale
+        self.modules.finix.network
+        self.modules.finix.performance
+        self.modules.finix.ssh
+        self.modules.finix.udev
+        self.modules.finix.zram
 
-        finixModules.audio
-        finixModules.bluetooth
-        finixModules.dconf
-        finixModules.desktop
-        finixModules.fonts
-        finixModules.games
-        finixModules.nixcord
-        finixModules.virt
+        self.modules.finix.audio
+        self.modules.finix.bluetooth
+        self.modules.finix.dconf
+        self.modules.finix.desktop
+        self.modules.finix.fonts
+        self.modules.finix.games
+        self.modules.finix.nixcord
+        self.modules.finix.virt
 
-        finixModules.firewall
-        finixModules.installer
-        finixModules.oo7
+        self.modules.finix.installer
+        self.modules.finix.oo7
 
-        finixModules.cloudflared
-        finixModules.dbus-session
-        finixModules.fwupd
-        finixModules.netbird
-        finixModules.ollama
-        finixModules.secrets
+        self.modules.finix.cloudflared
+        self.modules.finix.dbus-session
+        self.modules.finix.fwupd
+        self.modules.finix.netbird
+        self.modules.finix.ollama
+        self.modules.finix.secrets
 
         inputs.hjem.finixModules.default
       ];
@@ -104,8 +102,24 @@
           inputs.hjem-rum.hjemModules.default
           inputs.spicetify-nix.hjemModules.default
           inputs.exo.hjemModules.default
-          self.hjemModules.default
-        ];
+        ]
+        ++ (with self.modules.hjem; [
+          alacritty
+          fastfetch
+          fish
+          gh
+          ghidra
+          git
+          gpg
+          niri
+          packages
+          spicetify
+          starship
+          theme
+          wallpaper
+          xdg
+          zword
+        ]);
         specialArgs = { inherit inputs flakeDir; };
 
         users.${userName} = {

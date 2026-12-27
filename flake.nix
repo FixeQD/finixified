@@ -8,6 +8,8 @@
 
     import-tree.url = "github:denful/import-tree";
 
+    flake-aspects.url = "github:denful/flake-aspects";
+
     finix.url = "github:finix-community/finix";
 
     finit-src = {
@@ -171,23 +173,21 @@
           };
       in
       {
-        # every non-underscore .nix file in modules/ and hosts/ is a flake-parts module
+        # every non-underscore .nix file in aspects/ and hosts/ is a flake-parts module
         imports = [
+          inputs.flake-aspects.flakeModule
           (inputs.import-tree [
-            ./modules
             ./hosts
+            ./aspects
           ])
         ];
 
         options.flake = flake-parts.lib.mkSubmoduleOptions {
-          finixModules = moduleOption "finixModules" "finix modules and hosts, importable as `self.finixModules.<name>`";
-          hjemModules = moduleOption "hjemModules" "hjem modules, importable as `self.hjemModules.<name>`";
+          finixModules = moduleOption "finixModules" "finix host modules, importable as `self.finixModules.host-<name>`";
         };
 
         config = {
           systems = [ "x86_64-linux" ];
-
-          flake.hjemModules.default = ./hjem;
 
           flake.nixosConfigurations = lib.genAttrs hostNames (name: mkHost { inherit name; });
 
