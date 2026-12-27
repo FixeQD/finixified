@@ -34,9 +34,6 @@ in
     gnumake
     perl
     proton-vpn
-    protonplus
-    steam
-    prismlauncher
     jdk21
     bun
     typescript-language-server
@@ -61,9 +58,6 @@ in
     strace
     jadx
     xxd
-    gamemode
-    gamescope
-    mangohud
     cargo-nextest
     cargo-machete
     gparted

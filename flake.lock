@@ -2,11 +2,11 @@
   "nodes": {
     "community-modules": {
       "locked": {
-        "lastModified": 1794146976,
-        "narHash": "sha256-XO4j78hJpZe8bm9m2GSXTViFCq+LIMrgffOhRDnVogI=",
+        "lastModified": 1798391671,
+        "narHash": "sha256-3O+C4s1b4bY/geFv/VKXd0cV4+51DJ7XM6AFUUsJ6Gg=",
         "owner": "finix-community",
         "repo": "community-modules",
-        "rev": "db914ad5e5b1a83ae393d484e2344908a6404ba2",
+        "rev": "697bd88de0d6f45609bfae48cd56859a706f43fc",
         "type": "github"
       },
       "original": {

@@ -31,6 +31,7 @@
         finixModules.dconf
         finixModules.desktop
         finixModules.fonts
+        finixModules.games
         finixModules.nixcord
         finixModules.virt
 
@@ -63,6 +64,7 @@
         dconf.enable = true;
         cron.enable = true;
         desktop.enable = true;
+        games.enable = true;
         locale.enable = true;
         udev.enable = true;
         network.enable = true;
