@@ -41,6 +41,8 @@
             man-pages
             less
             btop
+            iproute2
+            inetutils
             usbutils
             pciutils
             lshw
@@ -77,7 +79,7 @@
         users.defaultUserShell = pkgs.fish;
 
         services.bootchart.enable = true;
-        services.bootchart.stop.conditions = [ "service/sddm/ready" ];
+        services.bootchart.stop.conditions = [ "service/greetd/ready" ];
 
         services.getty.enable = true;
 
