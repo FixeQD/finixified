@@ -178,15 +178,6 @@
                 quest-ban-warning-2026-08-26 = true;
               };
               allowChangingDangerousSettings = true;
-              autoCompleteQuestTypes = {
-                ACHIEVEMENT_IN_ACTIVITY = true;
-                PLAY_ACTIVITY = true;
-                PLAY_ON_DESKTOP = true;
-                PLAY_ON_PLAYSTATION = true;
-                PLAY_ON_XBOX = true;
-                WATCH_VIDEO = true;
-                WATCH_VIDEO_ON_MOBILE = true;
-              };
               completeVideoQuestsQuicker = true;
               ignoredQuestIds = {
                 "853621876551188490" = [ ];

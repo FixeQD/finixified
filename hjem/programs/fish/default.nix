@@ -12,6 +12,7 @@ in
   packages = [
     pkgs.jq
     inputs.nix-index-database.packages.${pkgs.stdenv.hostPlatform.system}.nix-index-with-db
+    inputs.nix-index-database.packages.${pkgs.stdenv.hostPlatform.system}.comma-with-db
   ];
 
   environment.sessionVariables = {

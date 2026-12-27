@@ -25,7 +25,7 @@ let
     cp ${
       pkgs.fetchurl {
         url = "https://spicetify-lucid.sanooj.uk/spice/user.css";
-        hash = "sha256-2cdRiVcd7x3vcsuCsfTekhSRvez+HpZNq8cIcNPYa7Q=";
+        hash = "sha256-lyTIikKh+FwZNnEcAoT0v7VyinqGJfP8NB9oS3+3JCs=";
       }
     } $out/user.css
     cp ${
@@ -37,7 +37,7 @@ let
     cp ${
       pkgs.fetchurl {
         url = "https://spicetify-lucid.sanooj.uk/spice/theme.js";
-        hash = "sha256-+GZJ+dqCG6wbKo0WMrZrDSplBNpH7r3LhMMa4JSYxRE=";
+        hash = "sha256-QvVwiT/wRi/v7wI4tJ6O88+NLsr5Z1ij4EtcX7etd3M=";
       }
     } $out/theme.js
   '';
@@ -126,7 +126,7 @@ in
               owner = "Spikerko";
               repo = "spicy-lyrics";
               rev = "main";
-              hash = "sha256-AtbSWgJyj8oJbUzCP5I94fQK28et/PW/uO0rMKyxB6E=";
+              hash = "sha256-Yl8W1NNeyyylsmoGqGsuqrG7zERqNYNSOwjfvVtrYvc=";
             }
           }/builds";
         }
