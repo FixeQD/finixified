@@ -41,12 +41,10 @@
 
         finixModules.cloudflared
         finixModules.dbus-session
-        finixModules.cockpit
         finixModules.fwupd
         finixModules.netbird
         finixModules.ollama
         finixModules.secrets
-        finixModules.vnc-server
 
         inputs.hjem.finixModules.default
       ];
@@ -96,27 +94,6 @@
         cloudflared = {
           enable = true;
           tokenFile = "/run/secrets/gownobook_cloudflared_token";
-        };
-        cockpit = {
-          enable = true;
-          package = pkgs.cockpit.overrideAttrs (old: {
-            postPatch = (old.postPatch or "") + ''
-              substituteInPlace src/cockpit/channels/dbus.py \
-                --replace-fail "if err.errno != errno.EBUSY:" \
-                               "if err.errno not in (errno.EBUSY, errno.EINVAL):"
-            '';
-          });
-
-          plugins = with pkgs; [
-            cockpit-machines
-            cockpit-files
-            cockpit-dockermanager
-          ];
-          allowedOrigins = [ "https://gownobook.rohu-tint.ts.net" ];
-        };
-        vncServer = {
-          enable = true;
-          output = "eDP-1";
         };
       };
 
