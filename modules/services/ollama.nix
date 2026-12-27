@@ -4,6 +4,7 @@
       pkgs,
       lib,
       config,
+      finix,
       ...
     }:
     with lib;
@@ -11,6 +12,8 @@
       cfg = config.modules.ollama;
     in
     {
+      imports = [ finix.nixosModules.ollama ];
+
       options.modules.ollama = {
         enable = mkEnableOption "Ollama LLM server";
 
@@ -52,37 +55,17 @@
       };
 
       config = mkIf cfg.enable {
-        environment.systemPackages = [ cfg.package ];
-
-        users.groups.ollama = { };
-        users.users.ollama = {
-          isSystemUser = true;
-          group = "ollama";
-          home = cfg.modelsDir;
-          createHome = false;
-          description = "Ollama service user";
-        };
-
-        finit.tmpfiles.rules = [
-          "d ${cfg.modelsDir} 0750 ollama ollama -"
-        ];
-
-        finit.services.ollama = {
-          description = "Ollama LLM server";
-          runlevels = "2345";
-          conditions = [ "service/syslogd/ready" ];
-          command = "${cfg.package}/bin/ollama serve";
-          environment = {
+        services.ollama = {
+          enable = true;
+          package = cfg.package;
+          settings = {
             OLLAMA_HOST = "${cfg.host}:${toString cfg.port}";
             OLLAMA_MODELS = cfg.modelsDir;
-            HOME = cfg.modelsDir;
           }
           // cfg.environment;
-          user = "ollama:ollama";
-          respawn = true;
-          log = true;
-          cgroup.background = { };
         };
+
+        finit.services.ollama.cgroup.background = { };
       };
     };
 }
