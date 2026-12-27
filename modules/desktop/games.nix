@@ -11,6 +11,33 @@
     with lib;
     let
       cfg = config.modules.games;
+
+      renderKv =
+        sep: attrs:
+        concatStringsSep "\n" (
+          mapAttrsToList (k: v: if v == true then k else "${k}${sep}${toString v}") attrs
+        )
+        + "\n";
+
+      mangohudConf = renderKv " = " {
+        cpu_stats = true;
+        cpu_temp = true;
+        gpu_stats = true;
+        gpu_temp = true;
+        throttling_status = true;
+        ram = true;
+        vram = true;
+        fps = true;
+        frame_timing = true;
+        show_fps_limit = true;
+        position = "top-left";
+        font_size = 20;
+        text_outline = true;
+        round_corners = 10;
+        background_alpha = 0.6;
+        toggle_hud = "Shift_R+F12";
+        toggle_logging = "Shift_L+F2";
+      };
     in
     {
       imports = [
@@ -28,25 +55,7 @@
           prismlauncher
         ];
 
-        environment.etc."MangoHud.conf".text = ''
-          cpu_stats
-          cpu_temp
-          gpu_stats
-          gpu_temp
-          throttling_status
-          ram
-          vram
-          fps
-          frame_timing
-          show_fps_limit
-          position = top-left
-          font_size = 20
-          text_outline
-          round_corners = 10
-          background_alpha = 0.6
-          toggle_hud = Shift_R+F12
-          toggle_logging = Shift_L+F2
-        '';
+        environment.etc."MangoHud.conf".text = mangohudConf;
 
         programs.gamemode.enable = true;
 
