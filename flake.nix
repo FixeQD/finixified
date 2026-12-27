@@ -62,6 +62,11 @@
       url = "github:sai2fast/zword";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

@@ -49,6 +49,69 @@
     "application/x-bzip2" = "org.kde.ark.desktop";
     "application/x-xz" = "org.kde.ark.desktop";
   };
+
+  # Must be niri-portals.conf, the niri package ships its own share/xdg-desktop-portal/niri-portals.conf which wins over a generic portals.conf.
+  # Per-interface sections are ignored by xdg-desktop-portal, use [preferred] keys.
+  xdg.config.files."xdg-desktop-portal/niri-portals.conf".text = ''
+    [kde]
+    UseIn=niri;
+
+    [gtk]
+    UseIn=niri;
+
+    [luciole]
+    UseIn=niri;
+
+    [preferred]
+    default=gnome;kde;gtk;
+    org.freedesktop.impl.portal.FileChooser=luciole;gtk;
+
+    [org.freedesktop.impl.portal.ScreenCast]
+    use=gnome;
+
+    [org.freedesktop.impl.portal.Screenshot]
+    use=kde;
+
+    [org.freedesktop.impl.portal.RemoteDesktop]
+    use=gnome;
+
+    [org.freedesktop.impl.portal.Inhibit]
+    use=kde;
+
+    [org.freedesktop.impl.portal.Settings]
+    use=gtk;
+
+    [org.freedesktop.impl.portal.DynamicLauncher]
+    use=kde;
+
+    [org.freedesktop.impl.portal.Wallpaper]
+    use=kde;
+
+    [org.freedesktop.impl.portal.AppChooser]
+    use=gtk;
+
+    [org.freedesktop.impl.portal.Print]
+    use=gtk;
+
+    [org.freedesktop.impl.portal.Notification]
+    use=gtk;
+
+    [org.freedesktop.impl.portal.Account]
+    use=gtk;
+
+    [org.freedesktop.impl.portal.Background]
+    use=gtk;
+
+    [org.freedesktop.impl.portal.Email]
+    use=gtk;
+
+    [org.freedesktop.impl.portal.OpenURI]
+    use=gtk;
+
+    [org.freedesktop.impl.portal.Secret]
+    use=gnome-keyring;
+  '';
+
   packages = [
     pkgs.desktop-file-utils
     pkgs.shared-mime-info

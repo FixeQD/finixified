@@ -6,6 +6,7 @@
       config,
       community-modules,
       finix,
+      inputs,
       ...
     }:
     with lib;
@@ -99,6 +100,7 @@
             pkgs.xdg-desktop-portal-gnome
             pkgs.kdePackages.xdg-desktop-portal-kde
             pkgs.xdg-desktop-portal-gtk
+            inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
           ];
         };
 

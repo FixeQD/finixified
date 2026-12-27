@@ -253,6 +253,7 @@ in
           cmd
         ])
         [
+          "wd=$(basename $(ls $XDG_RUNTIME_DIR/wayland-* | head -1)); DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus WAYLAND_DISPLAY=$wd DISPLAY=:0 dbus-update-activation-environment WAYLAND_DISPLAY DISPLAY"
           "polkit-kde-authentication-agent-1"
           "pgrep -x kdeconnectd || kdeconnectd"
           "pgrep -x kwalletd6 || kwalletd6"
@@ -264,60 +265,4 @@ in
       settingsKdl
     ];
   };
-
-  xdg.config.files."xdg-desktop-portal/portals.conf".text = ''
-    [kde]
-    UseIn=niri;
-
-    [gtk]
-    UseIn=niri;
-
-    [preferred]
-    default=gnome;kde;gtk;
-
-    [org.freedesktop.impl.portal.ScreenCast]
-    use=gnome;
-
-    [org.freedesktop.impl.portal.Screenshot]
-    use=kde;
-
-    [org.freedesktop.impl.portal.RemoteDesktop]
-    use=gnome;
-
-    [org.freedesktop.impl.portal.Inhibit]
-    use=kde;
-
-    [org.freedesktop.impl.portal.Settings]
-    use=gtk;
-
-    [org.freedesktop.impl.portal.DynamicLauncher]
-    use=kde;
-
-    [org.freedesktop.impl.portal.Wallpaper]
-    use=kde;
-
-    [org.freedesktop.impl.portal.AppChooser]
-    use=gtk;
-
-    [org.freedesktop.impl.portal.Print]
-    use=gtk;
-
-    [org.freedesktop.impl.portal.Notification]
-    use=gtk;
-
-    [org.freedesktop.impl.portal.Account]
-    use=gtk;
-
-    [org.freedesktop.impl.portal.Background]
-    use=gtk;
-
-    [org.freedesktop.impl.portal.Email]
-    use=gtk;
-
-    [org.freedesktop.impl.portal.OpenURI]
-    use=gtk;
-
-    [org.freedesktop.impl.portal.Secret]
-    use=gnome-keyring;
-  '';
 }
