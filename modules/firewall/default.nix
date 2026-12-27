@@ -4,6 +4,7 @@
       pkgs,
       lib,
       config,
+      finix,
       ...
     }:
     with lib;
@@ -51,30 +52,10 @@
       );
 
       enabledRules = filterAttrs (_: r: r.enable) cfg.rules;
-
-      protosOf =
-        r:
-        if r.proto == "tcp-udp" then
-          [
-            "tcp"
-            "udp"
-          ]
-        else
-          [ r.proto ];
-      portSet = r: "{ ${concatMapStringsSep ", " toString r.ports} }";
-
-      renderProto =
-        r: proto:
-        if r.interfaces == [ ] then
-          ''${proto} dport ${portSet r} accept comment "${r.comment}"''
-        else
-          concatMapStringsSep "\n          " (
-            iface: ''iifname "${iface}" ${proto} dport ${portSet r} accept comment "${r.comment}"''
-          ) r.interfaces;
-
-      renderRule = _: r: concatMapStringsSep "\n          " (renderProto r) (protosOf r);
     in
     {
+      imports = [ finix.nixosModules.nftables ];
+
       options.modules.firewall = {
         enable = mkEnableOption "nftables firewall (default deny inbound) with named, composable rules";
 
@@ -105,44 +86,29 @@
       };
 
       config = mkIf cfg.enable {
-        environment.etc."nftables.conf".text = ''
-          flush ruleset
-
-          table inet filter {
-            chain input {
-              type filter hook input priority 0; policy drop;
-
-              iif "lo" accept
-              ${concatMapStringsSep "\n          " (iface: ''iif "${iface}" accept'') cfg.trustedInterfaces}
-              ct state established,related accept
-              ct state invalid drop
-
-              icmp type echo-request limit rate 5/second accept
-              icmpv6 type echo-request limit rate 5/second accept
-
-              ${concatStringsSep "\n          " (mapAttrsToList renderRule enabledRules)}
-
-              limit rate 5/minute log prefix "nft-drop-in: "
-            }
-
-            chain forward {
-              type filter hook forward priority 0; policy drop;
-            }
-
-            chain output {
-              type filter hook output priority 0; policy accept;
-            }
+        assertions = [
+          {
+            assertion = all (r: r.interfaces == [ ]) (attrValues enabledRules);
+            message = "modules.firewall: per-rule interfaces are not supported by the nftables provider; use trustedInterfaces for fully trusted interfaces instead.";
           }
-        '';
+        ];
 
-        finit.tasks.nftables-setup = {
-          description = "Load nftables firewall ruleset";
-          runlevels = "S";
-          command = "${pkgs.nftables}/bin/nft -f /etc/nftables.conf";
+        services.nftables = {
+          enable = true;
+          trustedInterfaces = cfg.trustedInterfaces;
+        };
+
+        providers.firewall = {
+          allowPing = true;
+          allowedTCPPorts = concatMap (r: if r.proto == "udp" then [ ] else r.ports) (
+            attrValues enabledRules
+          );
+          allowedUDPPorts = concatMap (r: if r.proto == "tcp" then [ ] else r.ports) (
+            attrValues enabledRules
+          );
         };
 
         environment.systemPackages = with pkgs; [
-          nftables
           sbctl
           efibootmgr
         ];
