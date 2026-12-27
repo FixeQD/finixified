@@ -339,7 +339,7 @@ in
         }
       ];
 
-      services.udev.packages = [ rules ];
+      providers.devices.udev.packages = [ rules ];
 
       finit.services.power-limits = {
         description = "usage-based power limits";

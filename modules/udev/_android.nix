@@ -20,6 +20,6 @@ in
   config = lib.mkIf config.modules.udev.enable {
     users.groups.adbusers = { };
 
-    services.udev.packages = [ androidRules ];
+    providers.devices.udev.packages = [ androidRules ];
   };
 }
