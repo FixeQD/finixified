@@ -62,10 +62,15 @@ in
     strace
     jadx
     xxd
+    gamemode
+    gamescope
+    mangohud
     cargo-nextest
+    cargo-machete
     gparted
     ntfs3g
     wireguard-tools
+    rust-analyzer
 
     thunar
     thunar-volman
