@@ -35,7 +35,7 @@
         self.modules.finix.virt
 
         self.modules.finix.installer
-        self.modules.finix.oo7
+        self.modules.finix.rosec
 
         self.modules.finix.cloudflared
         self.modules.finix.dbus-session
@@ -49,7 +49,7 @@
 
       networking.hostName = "gownobook";
 
-      services.oo7.enable = true;
+      services.rosec.enable = true;
 
       hardware.powerLimits.enable = true;
 

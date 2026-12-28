@@ -263,6 +263,21 @@
         "hash": "sha256-4nYaUN1ItxSfncBiaiC1VO7OCjdd2qW8A0yFHRWZ7QQ="
       }
     },
+    "rosec": {
+      "type": "github",
+      "host": "github.com",
+      "owner": "jmylchreest",
+      "repo": "rosec",
+      "url": "https://github.com/jmylchreest/rosec",
+      "rev": "d08d4fa8c003decbdc73f404eeecc3bab0f03eda",
+      "hash": "sha256-+mzgcVIt/jTGfQdg4eRd7OLBG5AHEpEnsOyWzt7Y690=",
+      "lastModified": 1798324468,
+      "fetch": {
+        "kind": "tarball",
+        "url": "https://github.com/jmylchreest/rosec/archive/d08d4fa8c003decbdc73f404eeecc3bab0f03eda.tar.gz",
+        "hash": "sha256-+mzgcVIt/jTGfQdg4eRd7OLBG5AHEpEnsOyWzt7Y690="
+      }
+    },
     "sops-nix": {
       "type": "github",
       "host": "github.com",

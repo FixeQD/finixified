@@ -61,7 +61,7 @@
             preferred = {
               default = "none";
               "org.freedesktop.impl.portal.FileChooser" = "luciole";
-              "org.freedesktop.impl.portal.Secret" = "oo7-portal";
+              "org.freedesktop.impl.portal.Secret" = "rosec";
               "org.freedesktop.impl.portal.ScreenCast" = "wlr";
               "org.freedesktop.impl.portal.RemoteDesktop" = "generic";
               "org.freedesktop.impl.portal.Screenshot" = "generic";

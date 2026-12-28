@@ -53,7 +53,6 @@
             };
 
             environment.systemPackages = [
-              pkgs.keychain
               pkgs.openssh
             ];
 
