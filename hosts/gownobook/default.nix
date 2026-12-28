@@ -22,6 +22,7 @@
         self.modules.finix.network
         self.modules.finix.performance
         self.modules.finix.ssh
+        self.modules.finix.git
         self.modules.finix.udev
         self.modules.finix.zram
 
