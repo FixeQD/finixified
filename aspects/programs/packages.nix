@@ -1,4 +1,10 @@
 {
+  pins = {
+    helium = {
+      url = "https://github.com/AlvaroParker/helium-nix";
+      rev = "7d4d2483b22cbe150514f392d90eff72b89fca8a";
+    };
+  };
   flake.aspects.packages = {
     hjem =
       {
@@ -9,10 +15,12 @@
       let
         inherit (pkgs) stdenv;
         helium-browser = inputs.helium.packages.${stdenv.hostPlatform.system}.default;
+        pnix = pkgs.callPackage "${(import ../../.pnix { }).pnix}/package.nix" { };
         winc = pkgs.callPackage ../../pkgs/Winc { };
       in
       {
         packages = with pkgs; [
+          pnix
           p7zip
           unrar
           unzip

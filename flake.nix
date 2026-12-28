@@ -1,92 +1,33 @@
 {
   description = "finix config";
 
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-
-    flake-parts.url = "github:hercules-ci/flake-parts";
-
-    import-tree.url = "github:denful/import-tree";
-
-    flake-aspects.url = "github:denful/flake-aspects";
-
-    finix.url = "github:finix-community/finix";
-
-    finit-src = {
-      url = "github:finit-project/finit";
-      flake = false;
-    };
-
-    community-modules.url = "github:finix-community/community-modules";
-
-    nixcord.url = "github:4evy/nixcord";
-    nix-index-database.url = "github:nix-community/nix-index-database";
-
-    disko = {
-      url = "github:nix-community/disko";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    spicetify-nix = {
-      url = "github:Gerg-L/spicetify-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    hjem = {
-      url = "github:feel-co/hjem";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    hjem-rum = {
-      url = "github:snugnug/hjem-rum";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.hjem.follows = "hjem";
-    };
-
-    helium = {
-      url = "github:AlvaroParker/helium-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    exo = {
-      url = "git+https://tangled.org/fixeq.dev/Exo";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    zword = {
-      url = "github:sai2fast/zword";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    luciole = {
-      url = "github:noctalia-dev/luciole";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    niri-nix = {
-      url = "git+https://codeberg.org/BANanaD3V/niri-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
-
   outputs =
-    inputs@{
-      flake-parts,
-      nixpkgs,
-      finix,
-      disko,
-      community-modules,
-      nixcord,
-      sops-nix,
-      ...
-    }:
+    _:
+    let
+      sources = import ./.pnix {
+        allFollow = {
+          nixpkgs = "nixpkgs";
+          hjem = "hjem";
+        };
+      };
+      inputs = sources // {
+        self = {
+          inherit inputs;
+          outPath = ./.;
+        };
+      };
+      inherit (sources)
+        nixpkgs
+        finix
+        disko
+        community-modules
+        nixcord
+        sops-nix
+        flake-parts
+        ;
+    in
     flake-parts.lib.mkFlake { inherit inputs; } (
-      { self, ... }:
+      { self, config, ... }:
       let
         inherit (nixpkgs) lib;
 
@@ -99,6 +40,7 @@
         mkHost =
           {
             name,
+            hostModule,
             system ? "x86_64-linux",
             extraModules ? [ ],
           }:
@@ -113,7 +55,6 @@
             inherit (pkgs) lib;
             specialArgs = {
               inherit
-                self
                 inputs
                 flakeDir
                 finix
@@ -122,6 +63,7 @@
                 nixcord
                 sops-nix
                 ;
+              self = config.flake;
             };
             modules = [
               { nixpkgs.pkgs = lib.mkDefault pkgs; }
@@ -139,7 +81,7 @@
                   };
                 }
               )
-              self.finixModules."host-${name}"
+              hostModule
             ]
             ++ extraModules;
           };
@@ -186,10 +128,22 @@
           finixModules = moduleOption "finixModules" "finix host modules, importable as `self.finixModules.host-<name>`";
         };
 
+        options.pins = lib.mkOption {
+          type = lib.types.attrsOf lib.types.unspecified;
+          default = { };
+          internal = true;
+        };
+
         config = {
           systems = [ "x86_64-linux" ];
 
-          flake.nixosConfigurations = lib.genAttrs hostNames (name: mkHost { inherit name; });
+          flake.nixosConfigurations = lib.genAttrs hostNames (
+            name:
+            mkHost {
+              inherit name;
+              hostModule = config.flake.finixModules."host-${name}";
+            }
+          );
 
           perSystem =
             { pkgs, ... }:
@@ -202,7 +156,7 @@
                   inherit (host) config;
                   resume = true;
                 };
-              }) self.nixosConfigurations;
+              }) config.flake.nixosConfigurations;
             };
         };
       }

@@ -1,4 +1,10 @@
 {
+  pins = {
+    luciole = {
+      url = "https://github.com/noctalia-dev/luciole";
+      rev = "d664822f8de220b2b9262e0adf960dabed0460b1";
+    };
+  };
   flake.aspects.desktop = {
     finix =
       {

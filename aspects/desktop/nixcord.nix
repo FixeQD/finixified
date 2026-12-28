@@ -1,4 +1,11 @@
 {
+  pins = {
+    nixcord = {
+      url = "https://github.com/4evy/nixcord";
+      rev = "91833688df30fcad62cc0856d04fbbb710614ce7";
+      excludeFollow = [ "nixpkgs" ];
+    };
+  };
   flake.aspects.nixcord = {
     finix =
       {

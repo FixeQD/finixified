@@ -105,6 +105,7 @@
         ]
         ++ (with self.modules.hjem; [
           alacritty
+          exo
           fastfetch
           fish
           gh

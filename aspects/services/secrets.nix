@@ -1,4 +1,10 @@
 {
+  pins = {
+    sops-nix = {
+      url = "https://github.com/Mic92/sops-nix";
+      rev = "c60841d57ffe90c58b845298e873b63cca15afdd";
+    };
+  };
   flake.aspects.secrets = {
     finix =
       {

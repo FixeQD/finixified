@@ -1,4 +1,15 @@
 {
+  pins = {
+    disko = {
+      url = "https://github.com/nix-community/disko";
+      rev = "b4b178f363e2e301a6137d734414b1c0182690aa";
+    };
+    finit-src = {
+      url = "https://github.com/finit-project/finit";
+      rev = "8fc4cf8b4bac636633cceb5980ad3946ea96bc8c";
+      flake = false;
+    };
+  };
   flake.aspects.base = {
     finix =
       {
